@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simulateur d'intérêts composés · Dimitri Finance</title>
+<meta name="description" content="Combien vaudra ton épargne dans 10, 20 ou 30 ans ? Simule l'effet des intérêts composés.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body data-root="../../">
+<main>
+  <section class="hero" style="padding-bottom:clamp(64px,9vw,120px)">
+    <div class="wrap">
+      <h1 style="font-size:clamp(36px,5vw,60px)">Combien vaudra ton épargne ?</h1>
+      <p class="lead">Règle ton capital de départ, ce que tu verses chaque mois et le rendement espéré. Le résultat se met à jour en direct.</p>
+
+      <div class="sim" style="margin-top:48px">
+        <div>
+          <div class="field">
+            <label for="cap">Capital de départ <output id="o-cap"></output></label>
+            <input type="range" id="cap" min="0" max="100000" step="500" value="5000">
+          </div>
+          <div class="field">
+            <label for="mens">Versement mensuel <output id="o-mens"></output></label>
+            <input type="range" id="mens" min="0" max="3000" step="10" value="200">
+          </div>
+          <div class="field">
+            <label for="taux">Rendement annuel moyen <output id="o-taux"></output></label>
+            <input type="range" id="taux" min="0" max="12" step="0.5" value="7">
+          </div>
+          <div class="field">
+            <label for="ans">Durée <output id="o-ans"></output></label>
+            <input type="range" id="ans" min="1" max="45" step="1" value="20">
+          </div>
+          <div class="filters" style="margin:4px 0 0" id="presets">
+            <button class="chip" data-p="0,100,3,20">Livret prudent</button>
+            <button class="chip" data-p="1000,200,7,25">ETF monde</button>
+            <button class="chip" data-p="10000,500,7,30">Objectif liberté</button>
+          </div>
+        </div>
+
+        <div class="result">
+          <p class="muted">Capital estimé au bout de <span id="r-ans"></span></p>
+          <p class="big" id="r-final"></p>
+          <div class="sub">
+            <div><b id="r-verse"></b><span>versés de ta poche</span></div>
+            <div><b id="r-int" class="hl"></b><span>gagnés grâce aux intérêts</span></div>
+          </div>
+          <div class="fig"><svg id="chart" role="img" aria-label="Évolution du capital dans le temps"></svg></div>
+          <div class="legend"><span><i style="background:#3a3a3e"></i>Versements</span><span><i style="background:var(--yellow)"></i>Intérêts</span></div>
+        </div>
+      </div>
+      <p class="disclaimer">Simulation pédagogique à rendement constant, avant impôts et frais. Les marchés ne montent pas en ligne droite : les rendements passés ne préjugent pas des rendements futurs, et investir comporte un risque de perte en capital.</p>
+    </div>
+  </section>
+</main>
+<script src="../../assets/config.js"></script>
+<script src="../../assets/site.js"></script>
+<script>
+{
+  const $ = (id) => document.getElementById(id);
+  const eur = (v) => Math.round(v).toLocaleString("fr-FR") + " €";
+  const short = (v) => v >= 1e6 ? (v / 1e6).toLocaleString("fr-FR", { maximumFractionDigits: 1 }) + " M€" : v >= 1e3 ? Math.round(v / 1e3) + " k€" : Math.round(v) + " €";
+  const ids = ["cap", "mens", "taux", "ans"];
+  let series = [];
+
+  const compute = () => {
+    const cap = +$("cap").value, mens = +$("mens").value, taux = +$("taux").value / 100, ans = +$("ans").value;
+    const rm = Math.pow(1 + taux, 1 / 12) - 1;
+    let v = cap, verse = cap;
+    series = [{ an: 0, v, verse }];
+    for (let m = 1; m <= ans * 12; m++) {
+      v = v * (1 + rm) + mens; verse += mens;
+      if (m % 12 === 0) series.push({ an: m / 12, v, verse });
+    }
+    $("o-cap").textContent = eur(cap);
+    $("o-mens").textContent = eur(mens);
+    $("o-taux").textContent = taux.toLocaleString("fr-FR", { style: "percent", maximumFractionDigits: 1 });
+    $("o-ans").textContent = ans + (ans > 1 ? " ans" : " an");
+    $("r-ans").textContent = ans + (ans > 1 ? " ans" : " an");
+    $("r-final").textContent = eur(v);
+    $("r-verse").textContent = eur(verse);
+    $("r-int").textContent = eur(Math.max(0, v - verse));
+    draw();
+  };
+
+  const s = $("chart");
+  const draw = () => {
+    const W = s.clientWidth, H = s.clientHeight;
+    if (!W || !series.length) return;
+    const pl = W < 520 ? 8 : 56, pr = 8, pt = 10, pb = 28;
+    const max = Math.max(...series.map((d) => d.v)) || 1, n = series.length - 1 || 1;
+    const x = (i) => pl + (i / n) * (W - pl - pr), y = (v) => pt + (1 - v / max) * (H - pt - pb);
+    const area = (key) => `M${x(0)},${y(0)} ` + series.map((d, i) => `L${x(i)},${y(d[key])}`).join(" ") + ` L${x(n)},${y(0)} Z`;
+    let g = "";
+    if (W >= 520) for (let k = 1; k <= 4; k++) {
+      const val = (max * k) / 4;
+      g += `<line x1="${pl}" x2="${W - pr}" y1="${y(val)}" y2="${y(val)}" stroke="#2a2a2e"/><text x="${pl - 10}" y="${y(val) + 4}" fill="#a1a1a6" font-size="12" text-anchor="end">${short(val)}</text>`;
+    }
+    const step = n > 20 ? 10 : n > 8 ? 5 : 1;
+    const ticks = []; for (let i = 0; i <= n; i += step) ticks.push(i); if (ticks.at(-1) !== n) { if (n - ticks.at(-1) < step / 2) ticks.pop(); ticks.push(n); }
+    for (const i of ticks) g += `<text x="${x(i)}" y="${H - 6}" fill="#a1a1a6" font-size="12" text-anchor="${i === 0 ? "start" : i === n ? "end" : "middle"}">${series[i].an} an${series[i].an > 1 ? "s" : ""}</text>`;
+    s.innerHTML = g + `<path d="${area("v")}" fill="#ffd400"/><path d="${area("verse")}" fill="#3a3a3e"/>`;
+  };
+  const ro = new ResizeObserver(draw); ro.observe(s);
+
+  for (const id of ids) $(id).addEventListener("input", compute);
+  $("presets").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-p]"); if (!b) return;
+    b.dataset.p.split(",").forEach((v, i) => ($(ids[i]).value = v));
+    compute();
+  });
+  compute();
+}
+</script>
+</body>
+</html>

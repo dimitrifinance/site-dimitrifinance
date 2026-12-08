@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact · Dimitri Finance</title>
+<meta name="description" content="Contacter Dimitri Finance.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-root="../">
+<main>
+<section class="hero">
+  <div class="wrap split">
+    <div>
+      <h1>On en parle ?</h1>
+      <p class="lead">Partenariat, question sur une vidéo, idée de sujet : écris-moi, je lis tout.</p>
+    </div>
+    <div class="capture">
+      <p class="muted">Par email</p>
+      <p style="font-size:clamp(20px,2.4vw,26px);font-weight:700;margin-top:6px;overflow-wrap:anywhere" id="mail"></p>
+      <a class="btn" id="mailbtn" style="margin-top:22px">Écrire un email</a>
+      <p class="muted" style="margin-top:28px">Sur les réseaux</p>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:10px">
+        <a class="btn ghost small" href="https://www.youtube.com/@DimitriFinance" target="_blank" rel="noopener">YouTube</a>
+        <a class="btn ghost small" href="https://www.instagram.com/dimitrifinance/" target="_blank" rel="noopener">Instagram</a>
+      </div>
+      <p class="disclaimer">Je ne réponds pas aux demandes de conseil en investissement personnalisé par email.</p>
+    </div>
+  </div>
+</section>
+</main>
+<script src="../assets/config.js"></script>
+<script src="../assets/site.js"></script>
+<script>{const m=window.DF_CONFIG.contactEmail;document.getElementById("mail").textContent=m;document.getElementById("mailbtn").href="mailto:"+m}</script>
+</body>
+</html>
