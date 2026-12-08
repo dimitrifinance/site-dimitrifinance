@@ -46,7 +46,17 @@
     </div></div>`;
   document.body.append(footer);
 
-  /* Formulaires email : <form class="form" data-form="cle"> */
+  /* Provenance de l'inscrit : ?src=video-etf-decembre dans le lien,
+     sinon utm_source, sinon le site d'où il arrive. Gardée pour la visite. */
+  let source = "direct";
+  try {
+    const q = new URLSearchParams(location.search);
+    source = q.get("src") || q.get("utm_source") || sessionStorage.getItem("df_src") ||
+      (document.referrer && new URL(document.referrer).hostname !== location.hostname ? new URL(document.referrer).hostname : "direct");
+    sessionStorage.setItem("df_src", source);
+  } catch {}
+
+  /* Formulaires email : <form class="form" data-form="cle" data-ressource="slug"> */
   for (const form of document.querySelectorAll("form[data-form]")) {
     const msg = document.createElement("p");
     msg.className = "form-msg";
@@ -63,17 +73,28 @@
       if (!url) { msg.textContent = "Ce formulaire arrive très bientôt."; msg.classList.add("err"); return; }
       const data = new FormData();
       data.append("EMAIL", email);
+      if (form.dataset.ressource) data.append("RESSOURCE", form.dataset.ressource);
+      data.append("SOURCE", source);
       data.append("email_address_check", "");
       data.append("locale", "fr");
+      const btn = form.querySelector("button");
+      btn.disabled = true;
       try {
         await fetch(url, { method: "POST", body: data, mode: "no-cors" });
         form.reset();
-        msg.textContent = form.dataset.success || "C'est fait ! Regarde ta boîte mail (et les spams, au cas où).";
+        const file = form.dataset.ressource && (cfg.files || {})[form.dataset.ressource];
+        if (file) {
+          form.hidden = true;
+          if (consent) consent.closest(".consent").hidden = true;
+          msg.innerHTML = `C'est bon, ton fichier est prêt.<br><a class="btn" style="margin-top:16px" href="${encodeURI(file)}" target="_blank" rel="noopener">Télécharger</a><span class="form-note" style="display:block">Tu le recevras aussi par email, pour le retrouver plus tard.</span>`;
+        } else {
+          msg.textContent = form.dataset.success || "C'est fait ! Regarde ta boîte mail (et les spams, au cas où).";
+        }
         msg.classList.add("ok");
       } catch {
         msg.textContent = "Petit souci réseau, réessaie dans un instant.";
         msg.classList.add("err");
-      }
+      } finally { btn.disabled = false; }
     });
   }
 

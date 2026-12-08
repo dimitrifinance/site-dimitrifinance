@@ -21,10 +21,14 @@ Fond noir `#0b0b0c`, respirations claires `#f5f5f7`, accent jaune `#ffd400`, pol
 4. Toujours inclure l'avertissement : simulation pédagogique, pas un conseil en investissement, risque de perte en capital.
 
 ## Ajouter un fichier gratuit (lead magnet)
-1. Copier `ressources/suivi-pea/index.html` dans `ressources/<slug>/index.html`, adapter titre, texte et `data-form="<slug>"`.
-2. Ajouter `"<slug>": ""` dans `assets/config.js` (Dimitri colle ensuite l'adresse du formulaire Brevo correspondant).
-3. Ajouter l'entrée dans `data/ressources.js` avec `type: "fichier"`.
-4. Rappeler à Dimitri de créer dans Brevo : le formulaire, la liste, et l'automatisation qui envoie le lien du fichier.
+Tous les lead magnets partagent UN seul formulaire Brevo (`forms.lead`) : rien à créer dans Brevo pour un nouveau fichier.
+1. Copier `tableau-de-suivi-de-pea/index.html` dans `<slug>/index.html` (à la racine), adapter titre, description, format et `data-ressource="<slug>"`.
+2. Ajouter `"<slug>": "<lien du fichier>"` dans `files` de `assets/config.js` (lien Google Drive / « faire une copie » fourni par Dimitri).
+3. Ajouter l'entrée dans `data/ressources.js` avec `type: "fichier"`, `format`, `categorie`, `nouveau: true`.
+4. Le formulaire envoie à Brevo l'email + `RESSOURCE` (slug) + `SOURCE` (paramètre `?src=` du lien, ex. `?src=video-etf-decembre`). Le bouton de téléchargement s'affiche juste après l'inscription.
+
+## Anciennes adresses Podia
+Les lead magnets sont à la racine, aux mêmes slugs que sur Podia (`/meilleurs-etf/`, `/tableau-excel-de-suivi-de-patrimoine/`…) : ces liens sont dans des descriptions YouTube, ne jamais les renommer.
 
 ## À ne pas casser
 - Les adresses `/ressources/`, `/offres-de-parrainage/`, `/contact/` sont dans d'anciennes descriptions YouTube : ne jamais les renommer.
