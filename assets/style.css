@@ -190,3 +190,5 @@ a.card:hover{border-color:var(--oak);transform:translateY(-2px)}
 @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}.btn,.card{transition:none}}
 .pill{display:inline-block;font-size:13px;font-weight:600;color:var(--wood);background:var(--ochre-soft);padding:4px 10px;border-radius:6px;margin-bottom:18px}
 [hidden]{display:none!important}
+.grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:860px){.grid.three{grid-template-columns:1fr}}
