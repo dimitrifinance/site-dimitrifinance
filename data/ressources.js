@@ -70,11 +70,6 @@ window.DF_RESSOURCES = [
     description: "Le tableau de gestion locative que j'utilise au quotidien pour le suivi comptable de mon bien."
   },
   {
-    slug: "mindmap-6-raisons-d-investir-des-18ans", type: "fichier", format: "Mindmap PDF", categorie: "Investir",
-    titre: "Mindmap : 6 raisons d'investir dès 18 ans",
-    description: "Une carte mentale pour comprendre en un coup d'œil pourquoi commencer tôt fait la différence."
-  },
-  {
     slug: "analyse-de-patrimoine", type: "fichier", format: "Questionnaire", categorie: "Patrimoine",
     titre: "Analyse de patrimoine",
     description: "Participe au concept : une vidéo YouTube analysera tes revenus, ton budget et tes investissements, avec mes recommandations pour progresser."
