@@ -12,7 +12,11 @@ Site statique (HTML/CSS/JS, sans outil de build) publié sur GitHub Pages à l'a
 - Chaque page déclare sa profondeur dans `<body data-root="../">` et charge les styles/scripts avec des chemins relatifs.
 
 ## DA
-Fond noir `#0b0b0c`, respirations claires `#f5f5f7`, accent jaune `#ffd400`, police Inter. Style keynote Apple : beaucoup d'air, chiffres clés en très grand (classe `.big`, `.stat`), cartes `.card` arrondies, boutons `.btn` en pilule. Tutoiement partout.
+Authentique et chaleureuse (« bois et papier »), écrite avec la clarté d'Apple. Fond papier `#f6f1e9` (bandes alternées `#efe7da`), encre `#2a231d`, noyer `#5b3f2b` (boutons, chiffres clés), ocre `#c8901a` (le jaune Dimitri Finance réchauffé, en touche), bandes sombres et pied de page `#2b2119`. Police Inter. Léger grain de papier, cartes `.card` à bord fin, boutons `.btn` en pilule couleur noyer. Pas de dégradés, de halos ni d'effets « générés » : privilégier les vraies photos (`assets/img/`). Tutoiement partout.
+
+## Structure des pages
+Pages courtes, une idée par page. Menu : Commencer, Comparatifs, Outils, Ressources, À propos (+ bouton Newsletter). Parrainages et Contact sont dans le pied de page. Les pages Accueil, Commencer, Comparatifs, Outils et À propos sont générées par un script Python (`gen_pages.py`, hors dépôt) : on peut aussi les modifier à la main.
+Objectif : les visiteurs viennent surtout des vidéos YouTube (lien en description), pas de Google. Une vidéo importante = une page qui la prolonge.
 
 ## Ajouter un simulateur
 1. Copier `simulateurs/interets-composes/index.html` comme modèle dans `simulateurs/<nouveau-slug>/index.html`.
