@@ -89,7 +89,7 @@
           if (consent) consent.closest(".consent").hidden = true;
           msg.innerHTML = `C'est bon, ton fichier est prêt.<br><a class="btn" style="margin-top:16px" href="${encodeURI(file)}" target="_blank" rel="noopener">Télécharger</a><span class="form-note" style="display:block">Tu le recevras aussi par email, pour le retrouver plus tard.</span>`;
         } else {
-          msg.textContent = form.dataset.success || "C'est fait ! Regarde ta boîte mail (et les spams, au cas où).";
+          msg.textContent = form.dataset.success || (form.dataset.ressource ? "C'est noté ! Le fichier arrive très bientôt." : "C'est fait, bienvenue ! Tu recevras mes prochains emails.");
         }
         msg.classList.add("ok");
       } catch {
