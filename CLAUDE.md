@@ -26,7 +26,8 @@ Chaque lead magnet a sa liste Brevo « LM · <nom> » et son formulaire Brevo «
 2. Copier `tableau-de-suivi-de-pea/index.html` dans `<slug>/index.html` (à la racine), adapter titre, description, format et `data-ressource="<slug>"`.
 3. Dans `assets/config.js` : ajouter `"<slug>": "<adresse sibforms>"` dans `forms.byResource`, et `"<slug>": "<lien du fichier>"` dans `files` (lien Google Drive / « faire une copie » fourni par Dimitri).
 4. Ajouter l'entrée dans `data/ressources.js` avec `type: "fichier"`, `format`, `categorie`, `nouveau: true`.
-5. Le formulaire envoie à Brevo l'email + `RESSOURCE` (slug) + `SOURCE` (paramètre `?src=` du lien, ex. `?src=video-etf-decembre`). Le bouton de téléchargement s'affiche juste après l'inscription. Sans entrée dans `byResource`, le site retombe sur `forms.lead` (liste principale seule).
+5. Email de livraison : dans Brevo > Automatisations, créer « Email LM · <nom> » (déclencheur « Ajouté à une liste » = la liste LM, action « Envoyer un email » en Code HTML personnalisé). Reprendre le même HTML que les autres emails LM (texte Podia : « Bonjour, comme prévu, vous pouvez accéder à … » + renvoi Instagram + signature + icônes), en changeant l'objet, le texte et le lien du fichier. Expéditeur contact@dimitrifinance.fr, réponse vers dimitrifinancepro@gmail.com. Activer.
+6. Le formulaire envoie à Brevo l'email + `RESSOURCE` (slug) + `SOURCE` (paramètre `?src=` du lien, ex. `?src=video-etf-decembre`). Le bouton de téléchargement s'affiche juste après l'inscription. Sans entrée dans `byResource`, le site retombe sur `forms.lead` (liste principale seule).
 
 ## Anciennes adresses Podia
 Les lead magnets sont à la racine, aux mêmes slugs que sur Podia (`/meilleurs-etf/`, `/tableau-excel-de-suivi-de-patrimoine/`…) : ces liens sont dans des descriptions YouTube, ne jamais les renommer.
