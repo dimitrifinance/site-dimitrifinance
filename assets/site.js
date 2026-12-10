@@ -77,6 +77,7 @@
       data.append("SOURCE", source);
       data.append("email_address_check", "");
       data.append("locale", "fr");
+      data.append("html_type", "simple");
       const btn = form.querySelector("button");
       btn.disabled = true;
       try {

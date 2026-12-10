@@ -5,7 +5,9 @@
       (Brevo > Contacts > Formulaires > ton formulaire > Partager >
       « Intégrer en HTML » : l'adresse https://....sibforms.com/serve/...)
       - newsletter : inscription simple à la newsletter
-      - lead       : formulaire unique utilisé par TOUS les lead magnets.
+      - lead       : formulaire unique utilisé par TOUS les lead magnets
+                     (« Site - Lead magnets », liste « Abonnés Dimitri Finance »).
+                     La newsletter utilise le même formulaire, sans RESSOURCE.
                      Il doit contenir 2 champs cachés : RESSOURCE et SOURCE.
       Tant qu'une adresse est vide, le formulaire affiche
       « bientôt disponible » au lieu d'envoyer.
@@ -16,8 +18,8 @@
 ------------------------------------------------------------------- */
 window.DF_CONFIG = {
   forms: {
-    newsletter: "",
-    lead: ""
+    newsletter: "https://b81792bd.sibforms.com/serve/MUIFALF3UXlHptHY4tV24vK7MjJUYcyiRvF141DayOvPavsJ4xcv_AO1rcQ76UKS97D5iyF8IvE_cfmgIUefJWUJXo7ErRp8lBLSwwv3R16__ais6pNeuNj3_aHRApqQduVL3wlEUu8dZKGusKC1flJ7EymE7_KDXbjwWJncKCoJeQJCvkiA07hqqBwR_L_GoWGQOTRj06cEQB0fmg==",
+    lead: "https://b81792bd.sibforms.com/serve/MUIFALF3UXlHptHY4tV24vK7MjJUYcyiRvF141DayOvPavsJ4xcv_AO1rcQ76UKS97D5iyF8IvE_cfmgIUefJWUJXo7ErRp8lBLSwwv3R16__ais6pNeuNj3_aHRApqQduVL3wlEUu8dZKGusKC1flJ7EymE7_KDXbjwWJncKCoJeQJCvkiA07hqqBwR_L_GoWGQOTRj06cEQB0fmg=="
   },
   files: {
     "tableau-excel-de-suivi-de-patrimoine": "",
