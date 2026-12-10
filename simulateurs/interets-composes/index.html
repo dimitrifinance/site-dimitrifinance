@@ -49,7 +49,7 @@
             <div><b id="r-int" class="hl"></b><span>gagnés grâce aux intérêts</span></div>
           </div>
           <div class="fig"><svg id="chart" role="img" aria-label="Évolution du capital dans le temps"></svg></div>
-          <div class="legend"><span><i style="background:#3a3a3e"></i>Versements</span><span><i style="background:var(--yellow)"></i>Intérêts</span></div>
+          <div class="legend"><span><i style="background:#5b3f2b"></i>Versements</span><span><i style="background:var(--ochre)"></i>Intérêts</span></div>
         </div>
       </div>
       <p class="disclaimer">Simulation pédagogique à rendement constant, avant impôts et frais. Les marchés ne montent pas en ligne droite : les rendements passés ne préjugent pas des rendements futurs, et investir comporte un risque de perte en capital.</p>
@@ -97,12 +97,12 @@
     let g = "";
     if (W >= 520) for (let k = 1; k <= 4; k++) {
       const val = (max * k) / 4;
-      g += `<line x1="${pl}" x2="${W - pr}" y1="${y(val)}" y2="${y(val)}" stroke="#2a2a2e"/><text x="${pl - 10}" y="${y(val) + 4}" fill="#a1a1a6" font-size="12" text-anchor="end">${short(val)}</text>`;
+      g += `<line x1="${pl}" x2="${W - pr}" y1="${y(val)}" y2="${y(val)}" stroke="#e3d9ca"/><text x="${pl - 10}" y="${y(val) + 4}" fill="#76695c" font-size="12" text-anchor="end">${short(val)}</text>`;
     }
     const step = n > 20 ? 10 : n > 8 ? 5 : 1;
     const ticks = []; for (let i = 0; i <= n; i += step) ticks.push(i); if (ticks.at(-1) !== n) { if (n - ticks.at(-1) < step / 2) ticks.pop(); ticks.push(n); }
-    for (const i of ticks) g += `<text x="${x(i)}" y="${H - 6}" fill="#a1a1a6" font-size="12" text-anchor="${i === 0 ? "start" : i === n ? "end" : "middle"}">${series[i].an} an${series[i].an > 1 ? "s" : ""}</text>`;
-    s.innerHTML = g + `<path d="${area("v")}" fill="#ffd400"/><path d="${area("verse")}" fill="#3a3a3e"/>`;
+    for (const i of ticks) g += `<text x="${x(i)}" y="${H - 6}" fill="#76695c" font-size="12" text-anchor="${i === 0 ? "start" : i === n ? "end" : "middle"}">${series[i].an} an${series[i].an > 1 ? "s" : ""}</text>`;
+    s.innerHTML = g + `<path d="${area("v")}" fill="#c8901a"/><path d="${area("verse")}" fill="#5b3f2b"/>`;
   };
   const ro = new ResizeObserver(draw); ro.observe(s);
 

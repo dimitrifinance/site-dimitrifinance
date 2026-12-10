@@ -6,19 +6,21 @@
   const cfg = window.DF_CONFIG || { forms: {}, socials: {} };
   const here = location.pathname.replace(/index\.html$/, "");
   const links = [
+    ["Commencer", "commencer/"],
+    ["Comparatifs", "comparatifs/"],
+    ["Outils", "outils/"],
     ["Ressources", "ressources/"],
-    ["Bonus & parrainages", "offres-de-parrainage/"],
-    ["Contact", "contact/"]
+    ["À propos", "a-propos/"]
   ];
 
   const header = document.createElement("header");
   header.className = "top";
   header.innerHTML = `<div class="wrap">
-    <a class="logo" href="${root || "./"}" aria-label="Dimitri Finance, accueil"><span>Dimitri</span><span>Finance</span></a>
+    <a class="logo" href="${root || "./"}" aria-label="Dimitri Finance, accueil"><i></i>Dimitri Finance</a>
     <button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
     <nav class="nav" id="nav">
       ${links.map(([t, h]) => `<a href="${root}${h}"${here.endsWith("/" + h) ? ' aria-current="page"' : ""}>${t}</a>`).join("")}
-      <a class="btn small" href="${root}#newsletter">Newsletter</a>
+      <a class="btn small" href="${root}la-newsletter-de-dimitri-finance/">Newsletter</a>
     </nav></div>`;
   document.body.prepend(header);
   const btn = header.querySelector(".menu-btn"), nav = header.querySelector(".nav");
@@ -31,18 +33,16 @@
   const footer = document.createElement("footer");
   footer.className = "foot";
   footer.innerHTML = `<div class="wrap">
-    <div class="row">
-      <a class="logo" href="${root || "./"}"><span>Dimitri</span><span>Finance</span></a>
-      <div class="socials">
-        <a href="${cfg.socials.youtube}" target="_blank" rel="noopener">YouTube</a>
-        <a href="${cfg.socials.instagram}" target="_blank" rel="noopener">Instagram</a>
-      </div>
+    <div class="cols">
+      <div><a class="logo" href="${root || "./"}"><i></i>Dimitri Finance</a>
+        <p style="margin-top:12px;max-width:300px">L'argent expliqué simplement, avec des chiffres et des sources. Depuis l'Auvergne.</p></div>
+      <div><h5>Apprendre</h5><a href="${root}commencer/">Commencer</a><a href="${root}comparatifs/">Comparatifs</a><a href="${root}outils/">Outils</a></div>
+      <div><h5>Gratuit</h5><a href="${root}ressources/">Ressources</a><a href="${root}la-newsletter-de-dimitri-finance/">Newsletter</a><a href="${root}offres-de-parrainage/">Bonus & parrainages</a></div>
+      <div><h5>Me suivre</h5><a href="${cfg.socials.youtube}" target="_blank" rel="noopener">YouTube</a><a href="${cfg.socials.instagram}" target="_blank" rel="noopener">Instagram</a><a href="${root}contact/">Contact</a></div>
     </div>
-    <p>Investir comporte un risque de perte en capital. Les contenus de ce site sont pédagogiques et ne constituent pas un conseil en investissement personnalisé. Certains liens sont affiliés : ça ne te coûte rien de plus et ça soutient mon travail.</p>
-    <div class="row">
-      <span>© ${new Date().getFullYear()} Dimitri Finance</span>
-      <a href="${root}mentions-legales/">Mentions légales</a>
-      <a href="${root}confidentialite/">Confidentialité</a>
+    <div class="legal">
+      <p>Investir comporte un risque de perte en capital. Les performances passées ne préjugent pas des performances futures. Les contenus de ce site sont pédagogiques et ne constituent pas un conseil en investissement personnalisé. Certains liens sont affiliés : ils sont toujours signalés et ne te coûtent rien de plus.</p>
+      <p>© ${new Date().getFullYear()} Dimitri Finance · <a href="${root}a-propos/">À propos</a> · <a href="${root}mentions-legales/">Mentions légales</a> · <a href="${root}confidentialite/">Confidentialité</a></p>
     </div></div>`;
   document.body.append(footer);
 
