@@ -69,7 +69,10 @@
       msg.className = "form-msg";
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { msg.textContent = "Vérifie ton adresse email."; msg.classList.add("err"); return; }
       if (consent && !consent.checked) { msg.textContent = "Coche la case pour recevoir mes emails."; msg.classList.add("err"); return; }
-      const url = (cfg.forms || {})[form.dataset.form];
+      // Chaque lead magnet a son propre formulaire Brevo (=> sa propre liste).
+      // À défaut, on retombe sur le formulaire général (liste principale seule).
+      const forms = cfg.forms || {};
+      const url = (form.dataset.ressource && (forms.byResource || {})[form.dataset.ressource]) || forms[form.dataset.form];
       if (!url) { msg.textContent = "Ce formulaire arrive très bientôt."; msg.classList.add("err"); return; }
       const data = new FormData();
       data.append("EMAIL", email);

@@ -21,11 +21,12 @@ Fond noir `#0b0b0c`, respirations claires `#f5f5f7`, accent jaune `#ffd400`, pol
 4. Toujours inclure l'avertissement : simulation pédagogique, pas un conseil en investissement, risque de perte en capital.
 
 ## Ajouter un fichier gratuit (lead magnet)
-Tous les lead magnets partagent UN seul formulaire Brevo (`forms.lead`) : rien à créer dans Brevo pour un nouveau fichier.
-1. Copier `tableau-de-suivi-de-pea/index.html` dans `<slug>/index.html` (à la racine), adapter titre, description, format et `data-ressource="<slug>"`.
-2. Ajouter `"<slug>": "<lien du fichier>"` dans `files` de `assets/config.js` (lien Google Drive / « faire une copie » fourni par Dimitri).
-3. Ajouter l'entrée dans `data/ressources.js` avec `type: "fichier"`, `format`, `categorie`, `nouveau: true`.
-4. Le formulaire envoie à Brevo l'email + `RESSOURCE` (slug) + `SOURCE` (paramètre `?src=` du lien, ex. `?src=video-etf-decembre`). Le bouton de téléchargement s'affiche juste après l'inscription.
+Chaque lead magnet a sa liste Brevo « LM · <nom> » et son formulaire Brevo « Site - LM <nom> » (qui inscrit dans « Abonnés Dimitri Finance » #3 **et** dans la liste LM). Ainsi un contact garde toutes ses listes même s'il télécharge plusieurs fichiers (l'attribut RESSOURCE, lui, est écrasé à chaque inscription : ne jamais cibler un envoi sur RESSOURCE, toujours sur les listes LM).
+1. Dans Brevo : Contacts > Listes > créer « LM · <nom> ». Puis Marketing > Formulaires > dupliquer un « Site - LM … », le renommer, à l'étape Listes cocher « Abonnés Dimitri Finance » + la nouvelle liste (décocher l'ancienne LM), Suivant jusqu'à Partager, copier l'adresse `https://…sibforms.com/serve/…`.
+2. Copier `tableau-de-suivi-de-pea/index.html` dans `<slug>/index.html` (à la racine), adapter titre, description, format et `data-ressource="<slug>"`.
+3. Dans `assets/config.js` : ajouter `"<slug>": "<adresse sibforms>"` dans `forms.byResource`, et `"<slug>": "<lien du fichier>"` dans `files` (lien Google Drive / « faire une copie » fourni par Dimitri).
+4. Ajouter l'entrée dans `data/ressources.js` avec `type: "fichier"`, `format`, `categorie`, `nouveau: true`.
+5. Le formulaire envoie à Brevo l'email + `RESSOURCE` (slug) + `SOURCE` (paramètre `?src=` du lien, ex. `?src=video-etf-decembre`). Le bouton de téléchargement s'affiche juste après l'inscription. Sans entrée dans `byResource`, le site retombe sur `forms.lead` (liste principale seule).
 
 ## Anciennes adresses Podia
 Les lead magnets sont à la racine, aux mêmes slugs que sur Podia (`/meilleurs-etf/`, `/tableau-excel-de-suivi-de-patrimoine/`…) : ces liens sont dans des descriptions YouTube, ne jamais les renommer.
